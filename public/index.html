@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>二十四点速算</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="game-header">
+      <h1>🎴 二十四点速算</h1>
+      <div class="game-info">
+        <div class="info-item">
+          <span class="info-label">得分</span>
+          <span class="info-value" id="score">0</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">时间</span>
+          <span class="info-value" id="timer">60</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">回合</span>
+          <span class="info-value" id="round">0</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="game-main">
+      <section id="start-screen" class="screen active">
+        <div class="welcome-content">
+          <h2>欢迎来到二十四点速算！</h2>
+          
+          <div class="difficulty-selector">
+            <h3>选择难度</h3>
+            <div class="difficulty-options">
+              <button class="difficulty-btn" data-difficulty="easy">
+                <span class="difficulty-icon">🌱</span>
+                <span class="difficulty-name">初级</span>
+                <span class="difficulty-desc">只使用加减</span>
+              </button>
+              <button class="difficulty-btn active" data-difficulty="normal">
+                <span class="difficulty-icon">🎯</span>
+                <span class="difficulty-name">中级</span>
+                <span class="difficulty-desc">加减乘除</span>
+              </button>
+              <button class="difficulty-btn" data-difficulty="hard">
+                <span class="difficulty-icon">🔥</span>
+                <span class="difficulty-name">高级</span>
+                <span class="difficulty-desc">加乘方开根号</span>
+              </button>
+            </div>
+          </div>
+          
+          <div class="input-group">
+            <input type="text" id="player-name" placeholder="请输入你的名字" maxlength="20">
+            <button id="start-btn" class="btn btn-primary">开始游戏</button>
+          </div>
+          
+          <div class="mode-buttons">
+            <button id="daily-challenge-btn" class="btn btn-daily">
+              🔥 每日挑战
+              <span class="daily-subtitle">今天的题目，比比谁最快！</span>
+            </button>
+          </div>
+          
+          <button id="show-leaderboard-btn" class="btn btn-secondary">查看排行榜</button>
+          
+          <p class="rules">
+            <strong>游戏规则：</strong><br>
+            使用加减乘除四则运算（高级模式可使用乘方和开根号），<br>
+            使四张牌的数字结果等于24。<br>
+            A=1, J=11, Q=12, K=13<br>
+            每轮限时60秒，答对得分 = 剩余秒数 × 10
+          </p>
+        </div>
+      </section>
+
+      <section id="daily-challenge-screen" class="screen">
+        <div class="daily-challenge-content">
+          <h2>🔥 每日挑战</h2>
+          <p class="daily-date" id="daily-date">2026-05-05</p>
+          
+          <div class="daily-best">
+            <span id="daily-best-info">暂无挑战记录</span>
+          </div>
+          
+          <div class="input-group">
+            <input type="text" id="daily-player-name" placeholder="请输入你的名字" maxlength="20">
+            <button id="start-daily-btn" class="btn btn-primary">开始挑战</button>
+          </div>
+          
+          <button id="back-to-start-from-daily" class="btn btn-secondary">返回首页</button>
+          <button id="show-daily-leaderboard-btn" class="btn btn-daily">查看今日排行榜</button>
+        </div>
+      </section>
+
+      <section id="game-screen" class="screen">
+        <div class="game-mode-badge" id="game-mode-badge">
+          <span id="mode-label">中级模式</span>
+        </div>
+        
+        <div class="cards-container" id="cards-container">
+        </div>
+        
+        <div class="input-section">
+          <div class="formula-display" id="formula-display"></div>
+          <div class="numpad">
+            <div class="numpad-row" id="numpad-numbers">
+            </div>
+            <div class="numpad-row" id="numpad-ops">
+            </div>
+            <div class="numpad-row" id="numpad-advanced">
+            </div>
+            <div class="numpad-row" id="numpad-controls">
+            </div>
+          </div>
+          <div class="action-buttons">
+            <button id="submit-btn" class="btn btn-primary" disabled>提交答案</button>
+            <button id="hint-btn" class="btn btn-secondary">提示</button>
+            <button id="skip-btn" class="btn btn-secondary">跳过</button>
+          </div>
+        </div>
+        
+        <div class="message" id="message"></div>
+      </section>
+
+      <section id="result-screen" class="screen">
+        <div class="result-content">
+          <h2 id="result-title">游戏结束！</h2>
+          <div class="result-stats">
+            <div class="stat-item">
+              <span class="stat-label">最终得分</span>
+              <span class="stat-value" id="final-score">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">答对题数</span>
+              <span class="stat-value" id="correct-count">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">用时</span>
+              <span class="stat-value" id="total-time">0秒</span>
+            </div>
+          </div>
+          <div class="result-actions">
+            <button id="play-again-btn" class="btn btn-primary">再玩一次</button>
+            <button id="share-btn" class="btn btn-share">📸 分享成绩</button>
+            <button id="back-to-start-btn" class="btn btn-secondary">返回首页</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="leaderboard-screen" class="screen">
+        <div class="leaderboard-content">
+          <h2>🏆 排行榜</h2>
+          
+          <div class="leaderboard-tabs">
+            <button class="leaderboard-tab active" data-type="total">总榜</button>
+            <button class="leaderboard-tab" data-type="weekly">周榜</button>
+          </div>
+          
+          <div class="leaderboard-difficulty">
+            <select id="leaderboard-difficulty-select">
+              <option value="normal">中级</option>
+              <option value="easy">初级</option>
+              <option value="hard">高级</option>
+              <option value="all">全部难度</option>
+            </select>
+          </div>
+          
+          <div class="leaderboard-table-container">
+            <table class="leaderboard-table">
+              <thead>
+                <tr>
+                  <th>排名</th>
+                  <th>玩家</th>
+                  <th>得分</th>
+                  <th>用时</th>
+                  <th>难度</th>
+                  <th>时间</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboard-body">
+              </tbody>
+            </table>
+          </div>
+          <button id="close-leaderboard-btn" class="btn btn-secondary">返回</button>
+        </div>
+      </section>
+
+      <section id="daily-leaderboard-screen" class="screen">
+        <div class="leaderboard-content">
+          <h2>🔥 每日挑战排行榜</h2>
+          <p class="daily-date" id="daily-leaderboard-date">2026-05-05</p>
+          
+          <div class="leaderboard-table-container">
+            <table class="leaderboard-table">
+              <thead>
+                <tr>
+                  <th>排名</th>
+                  <th>玩家</th>
+                  <th>用时</th>
+                  <th>时间</th>
+                </tr>
+              </thead>
+              <tbody id="daily-leaderboard-body">
+              </tbody>
+            </table>
+          </div>
+          <button id="close-daily-leaderboard-btn" class="btn btn-secondary">返回</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="share-modal" id="share-modal">
+    <div class="share-modal-content">
+      <h3>📸 分享成绩</h3>
+      <div class="share-preview">
+        <canvas id="share-canvas" width="400" height="500"></canvas>
+      </div>
+      <div class="share-actions">
+        <button id="download-share-btn" class="btn btn-primary">下载图片</button>
+        <button id="close-share-modal-btn" class="btn btn-secondary">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
